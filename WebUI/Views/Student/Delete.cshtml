@@ -1,0 +1,29 @@
+﻿@model StudentModel
+
+<h2>Delete Student</h2>
+
+<h4>Are you sure you want to delete this?</h4>
+
+<div>
+
+    <p><b>Name:</b> @Model.StudentName</p>
+    <p><b>Age:</b> @Model.Age</p>
+    <p><b>City:</b> @Model.City</p>
+
+    <form asp-action="Delete" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Delete
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
